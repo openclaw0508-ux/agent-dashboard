@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard - GitHub Bounties System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="pixel-logo">🤖</div>
+                <h1>Agent Dashboard</h1>
+            </div>
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-label">Система:</span>
+                    <span class="status-value active">АКТИВНА</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Баунти:</span>
+                    <span class="status-value">$10 (PR #82)</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Обновлено:</span>
+                    <span class="status-value" id="update-time">--:--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <h2><i class="fas fa-gamepad"></i> Панель управления</h2>
+                <div class="controls">
+                    <button class="btn btn-primary" id="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Обновить статусы
+                    </button>
+                    <button class="btn btn-success" id="auto-refresh-btn">
+                        <i class="fas fa-play"></i> Автообновление (5 мин)
+                    </button>
+                    <button class="btn btn-warning" id="pause-btn">
+                        <i class="fas fa-pause"></i> Пауза системы
+                    </button>
+                    <button class="btn btn-danger" id="emergency-btn">
+                        <i class="fas fa-exclamation-triangle"></i> Аварийная остановка
+                    </button>
+                </div>
+            </section>
+
+            <!-- Agents Grid -->
+            <section class="agents-section">
+                <h2><i class="fas fa-robot"></i> Команда агентов</h2>
+                <div class="agents-grid" id="agents-grid">
+                    <!-- Agents will be loaded here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Selected Agent Details -->
+            <section class="agent-details" id="agent-details">
+                <h2><i class="fas fa-info-circle"></i> Детали агента</h2>
+                <div class="details-placeholder">
+                    <div class="placeholder-icon">👆</div>
+                    <p>Выберите агента для просмотра деталей</p>
+                </div>
+            </section>
+
+            <!-- System Logs -->
+            <section class="logs-section">
+                <h2><i class="fas fa-terminal"></i> Системные логи</h2>
+                <div class="logs-container">
+                    <div class="log-entry success">
+                        <span class="log-time">09:07</span>
+                        <span class="log-text">Система запущена. Все агенты активны.</span>
+                    </div>
+                    <div class="log-entry info">
+                        <span class="log-time">09:05</span>
+                        <span class="log-text">PR #82 готов к мержу. Ожидание одобрения maintainer.</span>
+                    </div>
+                    <div class="log-entry success">
+                        <span class="log-time">08:53</span>
+                        <span class="log-text">CI Run #16 успешно завершен! Все проверки пройдены.</span>
+                    </div>
+                    <div class="log-entry warning">
+                        <span class="log-time">08:56</span>
+                        <span class="log-text">Pytest собирает 0 тестов. Исправлена команда.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GitHub Bounties System</h3>
+                    <p>Автоматизированная система заработка на GitHub баунти</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Статистика</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-label">Всего баунти:</span>
+                            <span class="stat-value">1</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Выполнено:</span>
+                            <span class="stat-value">1</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Заработано:</span>
+                            <span class="stat-value">$10</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Ссылки</h3>
+                    <div class="links">
+                        <a href="https://github.com/openclaw0508-ux/openclaw-crm/pull/82" target="_blank">
+                            <i class="fab fa-github"></i> PR #82
+                        </a>
+                        <a href="https://github.com/ChinchillaEnterprises/openclaw-crm/issues/5" target="_blank">
+                            <i class="fas fa-bug"></i> Баунти #5
+                        </a>
+                        <a href="https://vercel.com" target="_blank">
+                            <i class="fas fa-cloud"></i> Vercel
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Agent Dashboard | GitHub Bounties Automation System</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Agent Details Modal -->
+    <div class="modal" id="agent-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-agent-name">Имя агента</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-agent-info">
+                    <div class="modal-avatar" id="modal-avatar"></div>
+                    <div class="modal-stats">
+                        <div class="modal-stat">
+                            <span class="stat-label">Статус:</span>
+                            <span class="stat-value" id="modal-status">--</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="stat-label">Задача:</span>
+                            <span class="stat-value" id="modal-task">--</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="stat-label">Прогресс:</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="modal-progress" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text" id="modal-progress-text">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-logs">
+                    <h3>Логи агента</h3>
+                    <div class="logs-list" id="modal-logs">
+                        <!-- Logs will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-controls">
+                    <h3>Управление</h3>
+                    <div class="modal-buttons">
+                        <button class="btn btn-small btn-primary">
+                            <i class="fas fa-play"></i> Запустить
+                        </button>
+                        <button class="btn btn-small btn-warning">
+                            <i class="fas fa-pause"></i> Пауза
+                        </button>
+                        <button class="btn btn-small btn-danger">
+                            <i class="fas fa-stop"></i> Остановить
+                        </button>
+                        <button class="btn btn-small btn-info">
+                            <i class="fas fa-redo"></i> Перезапустить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
